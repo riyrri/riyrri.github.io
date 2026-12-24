@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Riya's pixel portfolio</title>
+<meta name="claude:search" content="A software engineer's portfolio and resume website styled as a cozy pixel art game. The first screen is an optional flight puzzle on a small pixel map of the United States, where a cat must reach job interviews on time and the player is compared with a live route finder. Scrolling travels from a meadow through a forest clearing and an ivy-covered shop to a night street, with experience, projects, skills, education and contact.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@500;700&family=Silkscreen&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#about">Skip the game</a>
+
+<header id="start">
+  <div class="load" aria-hidden="true"><i></i><span>Ready</span></div>
+  <div class="win game">
+    <div class="bar"><span>Riya.exe</span><button id="full" class="corner" aria-label="Make the game full screen"><canvas data-s="expand"></canvas></button></div>
+    <div class="screen">
+      <canvas id="game" aria-hidden="true"></canvas>
+      <div id="stops" role="group" aria-label="Cities" hidden></div>
+      <div class="top"><div class="hud" id="hud" hidden><span id="time"></span><span id="goal"></span><span id="swaps"></span><div><button id="back" class="btn small">Undo</button><button id="auto" class="btn small">Show me</button><button id="quit" class="btn small">Quit</button></div></div>
+        <div id="trip" hidden><p id="now"></p><table><thead><tr><th>Airline</th><th>Route</th><th>Leaves</th><th>Lands</th><th>Wait</th></tr></thead><tbody id="rows"></tbody></table><p id="news"></p></div></div>
+      <div class="foot"><div id="lines" hidden></div><p id="tip" role="status" hidden></p></div>
+      <div class="title" id="title">
+        <h1>Riya Patil</h1>
+        <p id="role"></p>
+        <button id="play" class="btn big">Start</button>
+        <p class="pitch">Get the cat to its job interviews on time</p>
+      </div>
+      <div class="say" id="say" hidden></div>
+    </div>
+  </div>
+  <div class="win warn" id="warn">
+    <div class="bar"><span>Warning</span></div>
+    <div class="in"><p>Skip the game?</p><div class="row"><a class="btn grey" href="#about">Yes, scroll on</a><button class="btn grey" data-plain>Plain resume</button></div></div>
+  </div>
+  <canvas class="st c1" data-s="cursor" aria-hidden="true"></canvas><canvas class="st c2" data-s="cursor" aria-hidden="true"></canvas>
+  <canvas class="st pad" data-s="pad" aria-hidden="true"></canvas>
+  <a class="st fold" href="#projects" aria-label="Open projects"><canvas data-s="folder"></canvas></a>
+</header>
+
+<main>
+<div class="world" id="meadow"><canvas class="bg" aria-hidden="true"></canvas>
+  <section id="about">
+    <div class="glade"><button id="cat" aria-label="Pet the cat"><canvas data-s="sit"></canvas></button></div>
+    <div><h2>About</h2>
+      <div class="win"><div class="bar"><span>Player_1.txt</span></div><div class="in" id="aboutIn"></div></div>
+      <p class="note" id="note" hidden>Preview: the resume details on this page are placeholders until the real ones go in.</p>
+    </div>
+  </section>
+  <section id="work"><h2>Experience</h2><ol id="jobs"></ol></section>
+</div>
+
+<div class="world" id="shop"><canvas class="bg" aria-hidden="true"></canvas>
+  <section id="projects"><h2 class="sign">Projects</h2><div id="cards"></div></section>
+  <section id="skills"><h2 class="sign">Skills</h2><div id="pots"></div></section>
+</div>
+
+<div class="world" id="night"><canvas class="bg" aria-hidden="true"></canvas>
+  <section id="school"><h2>Education</h2><div id="saves"></div></section>
+  <section id="contact">
+    <div class="win"><div class="bar"><span>Continue?</span></div><div class="in">
+      <h2>Contact</h2><p id="hello"></p><div class="row" id="links"></div>
+      <div class="row"><button class="btn grey" data-plain>Plain resume</button><a class="btn grey" href="#start">Back to the start</a></div>
+    </div></div>
+  </section>
+</div>
+</main>
+
+<nav aria-label="Sections"><canvas id="walker" data-s="run" aria-hidden="true"></canvas>
+  <a href="#start">Start</a><a href="#about">About</a><a href="#work">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+
+<dialog id="plain" aria-label="Plain resume"><button class="btn grey" id="shut">Close</button><article id="paper"></article></dialog>
+
+<script src="content.js"></script>
+<script src="art.js"></script>
+<script src="usa.js"></script>
+<script src="router.js"></script>
+<script src="game.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
