@@ -68,5 +68,5 @@ const CONTENT = {
   ],
 
   email: "riyapatil@umass.edu",
-  links: [["LinkedIn", "https://linkedin.com/in/riya-patil-1028b6238"], ["GitHub", "https://github.com/riyrri"]]
+  links: [["LinkedIn", "https://linkedin.com/in/riya-patil-1028b6238"]]
 };
