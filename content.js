@@ -19,12 +19,13 @@ const CONTENT = {
   work: [
     { when: "2024 to 2026", dates: "Jul 2024 to Jul 2026", role: "Associate Software Engineer", where: "Morningstar", stat: ["6 h to 3 h", "daily run time for 50K portfolios"],
       did: [
+        "Built an MCP server that connects internal portfolio data and calculation-result APIs to LLM agents, automating production-issue investigation that used to need manual querying.",
         "Removed the bottleneck in the daily calculation job for 50K investment portfolios by redesigning it as a parallel, horizontally scalable Metaflow pipeline in Python, so reports reached Morningstar Direct clients sooner.",
-        "Rewrote the engine behind portfolio exposure analytics from C# to Python and moved its data layer to AWS Athena, with Redis as a low-latency hot cache.",
+        "Migrated 20 portfolio calculations behind Morningstar Direct from C# to Python, moving the data layer to AWS Athena with Redis as a hot cache and validating results against the legacy engine. Earned a team Sprint Champion award.",
         "Built the normalization and aggregation layer for a streaming portfolio calculation service, with queues, compute clusters and IAM roles set up in Terraform.",
-        "Built an on-call diagnostic tool that puts CloudWatch logs, Athena results and job-run metadata in one view, cutting the time to find the root cause of failed runs.",
+        "Automated on-call triage with an internal tool that puts CloudWatch logs, Athena results and job-run metadata in one view, cutting the time to find the root cause of failed runs.",
         "Redesigned an S3 cross-environment replication module with least-privilege IAM templates and validated it across dev, staging and production.",
-        "Owned production releases: code reviews, checks against the legacy system, hotfixes, and phased rollouts with QA and downstream teams across time zones."
+        "Owned production releases: code reviews, tests written with AI-assisted workflows (GitHub Copilot), checks against the legacy system, hotfixes, and phased rollouts with QA and downstream teams across time zones."
       ] },
     { when: "Spring 2024", dates: "Feb 2024 to May 2024", role: "Full-Stack Software Engineering Intern", where: "Thomas Cook", stat: ["40+", "API endpoints secured"],
       did: [
@@ -49,20 +50,24 @@ const CONTENT = {
       tags: ["Go", "FastAPI", "TypeScript", "React", "PostgreSQL"], link: "" },
     { name: "Early-exit neural networks", dates: "Sep 2026 to Dec 2026", art: "exits", what: "Research on training networks that can stop early when they already know the answer.",
       did: ["Benchmarked 3 curriculum strategies across 8 experiments, from CNNs to LLMs.", "Showed that a gradual compute penalty prevents early-exit collapse and raises accuracy by up to 14 points."],
-      tags: ["Python", "PyTorch", "NumPy"], link: "" }
+      tags: ["Python", "PyTorch", "NumPy"], link: "" },
+    { name: "Transaction anomaly detection", dates: "Jan 2024 to Mar 2024", art: "sea", what: "Real-time fraud detection for streaming banking transactions.",
+      did: ["Combined statistical threshold checks with an ML fraud-scoring model, using Redis for fast lookups of recent transaction history.", "Deployed on AWS EKS with auto-scaling for traffic spikes, keeping scoring under 100 ms per transaction under load."],
+      tags: ["Python", "scikit-learn", "Redis", "AWS EKS"], link: "" }
   ],
 
   skills: [
-    { group: "Languages", list: ["Java", "Python", "C++", "C#", "Kotlin", "SQL", "JavaScript", "R", "Bash"] },
+    { group: "Languages", list: ["Python", "Java", "C#", "SQL", "TypeScript", "JavaScript", "Go", "C++", "Kotlin", "HTML/CSS", "Bash"] },
     { group: "Cloud and DevOps", list: ["AWS (S3, Athena, Lambda, EKS, CloudWatch, IAM)", "Terraform", "Docker", "Kubernetes", "Kafka", "CI/CD", "Git"] },
-    { group: "ML and AI", list: ["PyTorch", "TensorFlow", "scikit-learn", "NumPy", "Pandas", "LangChain", "RAG", "GitHub Copilot", "Claude Code"] },
+    { group: "AI and automation", list: ["MCP", "Agentic workflows", "Amazon Bedrock", "LangChain", "RAG", "Vector databases", "GitHub Copilot", "Claude Code", "Cursor"] },
+    { group: "ML", list: ["PyTorch", "TensorFlow", "scikit-learn", "NumPy", "Pandas"] },
     { group: "Frameworks", list: ["Spring Boot", "JUnit", "Mockito", "Angular", "React", "Node.js", "FastAPI", "Flask", ".NET"] },
     { group: "Databases", list: ["PostgreSQL", "AWS Athena", "Snowflake", "Redis"] },
     { group: "Finance", list: ["Portfolio analytics", "Exposure and risk breakdowns", "Financial data pipelines"] }
   ],
 
   school: [
-    { when: "Sep 2026 to May 2028 (expected)", what: "MS in Computer Science", where: "University of Massachusetts Amherst", more: "Systems for Data Science, Neural Networks, Machine Learning, Quantum Computing" },
+    { when: "Sep 2026 to May 2028 (expected)", what: "MS in Computer Science", where: "University of Massachusetts Amherst", more: "Systems for Data Science, Machine Learning, Neural Networks" },
     { when: "Oct 2020 to May 2024", what: "BTech in Computer Science, minor in Data Science", where: "Ramrao Adik College of Engineering, Navi Mumbai. CGPA 3.8", more: "Distributed Computing, Databases, Cloud Computing, Big Data Analytics, Machine Learning, AI, NLP" },
     { when: "Certificate", what: "Business Analytics", where: "Harvard Business School Online", more: "" }
   ],
